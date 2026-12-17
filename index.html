@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barangay Resident & Household Registry (UI Prototype)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/table.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img
+          src="assets/barangay-seal.jpg"
+          alt="Barangay Official Seal"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-title">Barangay Registry</span>
+          <span class="brand-subtitle">UI Prototype • Mock Data</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="residents-view" id="nav-residents">
+          <span class="nav-icon" aria-hidden="true">👥</span>
+          <span>Residents</span>
+        </button>
+        <button type="button" class="nav-item" data-view="households-view" id="nav-households">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span>Households</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="prototype-note">
+          <strong>Front-End Only</strong>
+          <span>Sample records for demo & FR1–FR7 mapping.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Action & Filter Header -->
+      <header class="topbar">
+        <div class="topbar-heading">
+          <h1 id="page-title">Resident & Household Registry</h1>
+          <p id="page-subtitle">Islamic Center Compound | Resident Directory</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="open-register-btn">
+            + Register Resident
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Summary Cards Section -->
+        <section class="summary-grid" aria-label="Registry Summary">
+          <article class="stat-card">
+            <span class="stat-label">Total Residents</span>
+            <strong class="stat-value" id="stat-total-residents">0</strong>
+            <span class="stat-meta">Sample directory entries</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Total Households</span>
+            <strong class="stat-value" id="stat-total-households">0</strong>
+            <span class="stat-meta">Grouped family units</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Senior Citizens</span>
+            <strong class="stat-value" id="stat-seniors">0</strong>
+            <span class="stat-meta">Tagged sector records</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PWD & Solo Parents</span>
+            <strong class="stat-value" id="stat-special-sectors">0</strong>
+            <span class="stat-meta">Special assistance tags</span>
+          </article>
+        </section>
+
+        <!-- VIEW 1: RESIDENTS DIRECTORY (FR1, FR2, FR3, FR4, FR5, FR6) -->
+        <section id="residents-view" class="view-section active" aria-labelledby="directory-heading">
+          <!-- Search & Filter Bar (FR2) -->
+          <div class="filter-bar" role="region" aria-label="Search and Filter Residents">
+            <div class="search-box">
+              <label for="search-input" class="sr-only">Search by name or resident ID</label>
+              <input
+                type="search"
+                id="search-input"
+                class="input-control"
+                placeholder="Search by name, Resident ID, or household..."
+              />
+            </div>
+
+            <div class="filter-controls">
+              <label for="purok-filter" class="sr-only">Filter by Purok</label>
+              <select id="purok-filter" class="select-control">
+                <option value="ALL">All Puroks</option>
+                <option value="Purok 1">Purok 1</option>
+                <option value="Purok 2">Purok 2</option>
+                <option value="Purok 3">Purok 3</option>
+                <option value="Purok 4">Purok 4</option>
+                <option value="Purok 5">Purok 5</option>
+              </select>
+
+              <label for="sector-filter" class="sr-only">Filter by Sector or Status</label>
+              <select id="sector-filter" class="select-control">
+                <option value="ALL">All Sectors</option>
+                <option value="Voter">Voter</option>
+                <option value="Senior Citizen">Senior Citizen</option>
+                <option value="PWD">PWD</option>
+                <option value="Solo Parent">Solo Parent</option>
+                <option value="None">Standard / None</option>
+              </select>
+
+              <button type="button" class="btn btn-ghost" id="reset-filters-btn">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Resident Registry Table Card (FR1) -->
+          <div class="card table-card">
+            <div class="card-header">
+              <div>
+                <h2 id="directory-heading" class="card-title">Resident Registry Table</h2>
+                <p class="card-subtitle" id="result-count-label">Showing sample records</p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="resident-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Resident ID</th>
+                    <th scope="col">Full Name</th>
+                    <th scope="col">Age / Sex</th>
+                    <th scope="col">Purok</th>
+                    <th scope="col">Household</th>
+                    <th scope="col">Special Tag</th>
+                    <th scope="col" class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="resident-tbody">
+                  <!-- Populated dynamically via js/table.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="empty-residents-state" hidden>
+              <p>No matching sample residents found for your current search or filter.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: HOUSEHOLDS REGISTRY (FR7) -->
+        <section id="households-view" class="view-section" aria-labelledby="households-heading" hidden>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 id="households-heading" class="card-title">Household Groups</h2>
+                <p class="card-subtitle">View residents grouped by Household ID, Head of Family, and Purok (FR7).</p>
+              </div>
+            </div>
+            <div class="household-grid" id="household-list">
+              <!-- Populated dynamically via js/table.js -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL / DIALOG: REGISTER OR EDIT RESIDENT FORM (FR3 & FR5) -->
+  <div class="modal-backdrop" id="resident-form-modal" hidden role="dialog" aria-modal="true" aria-labelledby="form-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="form-modal-title">Register New Resident</h2>
+        <button type="button" class="icon-close-btn" id="close-form-modal" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="resident-form" class="modal-body">
+        <input type="hidden" id="edit-resident-id" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="first-name">First Name *</label>
+            <input type="text" id="first-name" class="input-control" required placeholder="e.g., Mateo" />
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last Name *</label>
+            <input type="text" id="last-name" class="input-control" required placeholder="e.g., Mendoza" />
+          </div>
+
+          <div class="form-group">
+            <label for="resident-age">Age *</label>
+            <input type="number" id="resident-age" class="input-control" min="0" max="120" required placeholder="e.g., 34" />
+          </div>
+
+          <div class="form-group">
+            <label for="resident-sex">Sex *</label>
+            <select id="resident-sex" class="select-control" required>
+              <option value="">Select Sex</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="resident-purok">Purok *</label>
+            <select id="resident-purok" class="select-control" required>
+              <option value="Purok 1">Purok 1</option>
+              <option value="Purok 2">Purok 2</option>
+              <option value="Purok 3">Purok 3</option>
+              <option value="Purok 4">Purok 4</option>
+              <option value="Purok 5">Purok 5</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="household-code">Household ID *</label>
+            <input type="text" id="household-code" class="input-control" required placeholder="e.g., HH-101" />
+          </div>
+
+          <div class="form-group">
+            <label for="household-role">Household Role *</label>
+            <select id="household-role" class="select-control" required>
+              <option value="Head">Head</option>
+              <option value="Spouse">Spouse</option>
+              <option value="Member">Member</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="special-tag">Special Tag / Sector</label>
+            <select id="special-tag" class="select-control">
+              <option value="None">None</option>
+              <option value="Voter">Voter</option>
+              <option value="Senior Citizen">Senior Citizen</option>
+              <option value="PWD">PWD</option>
+              <option value="Solo Parent">Solo Parent</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group form-group-full">
+          <label for="resident-address">Street / Address Details</label>
+          <input type="text" id="resident-address" class="input-control" placeholder="e.g., 12 Mabuhay St., Barangay Sample" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-form-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-resident-btn">Save Resident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER / MODAL: RESIDENT PROFILE DETAILS (FR4) -->
+  <aside class="drawer-backdrop" id="profile-drawer" hidden aria-label="Resident Profile Details">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-eyebrow" id="profile-id-badge">RES-000</span>
+          <h2 id="profile-full-name">Resident Name</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-profile-drawer" aria-label="Close profile">×</button>
+      </div>
+
+      <div class="drawer-body" id="profile-details-content">
+        <!-- Populated dynamically via js/modals.js -->
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-secondary" id="profile-edit-btn">Edit Record</button>
+        <button type="button" class="btn btn-danger-outline" id="profile-delete-btn">Delete</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DIALOG: DELETE CONFIRMATION (FR6) -->
+  <div class="modal-backdrop" id="delete-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="delete-dialog-title">Confirm Record Removal</h2>
+        <button type="button" class="icon-close-btn" id="close-delete-modal" aria-label="Close dialog">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">
+          Are you sure you want to remove <strong id="delete-target-name">this resident</strong> (<span id="delete-target-id"></span>) from the current UI prototype list?
+        </p>
+        <p class="confirm-subtext">This updates the front-end mock state only (no database connected).</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="cancel-delete-btn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Remove Resident</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="ui-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
